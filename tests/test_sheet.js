@@ -18,7 +18,7 @@ ok('bad date rejected', post({ key: 'test-secret-123456', type: 'day', date: '30
 
 const p1 = Object.assign(payload('Ravi Kumar', 'RAVI-LAPTOP', 'ravi'), { key: 'test-secret-123456' });
 let r = post(p1);
-ok('day accepted + settings returned', r.ok && r.settings.screenshots === true && r.settings.screenshot_minutes === 10);
+ok('day accepted + settings returned', r.ok && r.settings.screenshots === true && r.settings.screenshot_minutes === 15);
 let daily = S('Daily').rows();
 ok('one Daily row', daily.length === 2);
 const row = daily[1];

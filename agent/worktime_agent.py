@@ -44,7 +44,7 @@ DEFAULTS = {
     "idle_minutes": 5,          # no keyboard/mouse for this long = idle / break
     "titles": True,             # record window titles and websites (False = app names only)
     "screenshots": True,
-    "screenshot_minutes": 10,
+    "screenshot_minutes": 15,
     "blur": False,              # blur screenshots
     "notify_screenshot": True,  # tell the employee when a screenshot was taken
     "upload_minutes": 10,

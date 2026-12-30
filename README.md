@@ -68,7 +68,7 @@ Go to **Deploy > Manage deployments > Edit (pencil) > Version: New version > Dep
 | Item | Note |
 |---|---|
 | Google quotas | Apps Script free accounts: [PLACEHOLDER: check current quotas at developers.google.com/apps-script/guides/services/quotas]. With 10-minute reports and screenshots, about 12 calls per employee per hour |
-| Drive space | One screenshot is about 100-300 KB. 10 per hour x 8 hours x 10 employees is roughly 80-240 MB per day. Old ones are deleted after `screenshot_keep_days` |
+| Drive space | One screenshot is about 100-300 KB (assumption, depends on the screen). 4 per hour x 8 hours x 10 employees = 320 a day, roughly 32-96 MB per day. Old ones are deleted after `screenshot_keep_days` |
 | Offline PCs | Data is kept on the PC and sent when the internet is back (last 14 days) |
 | macOS | Screenshots and window titles need Screen Recording and Accessibility permission (System Settings > Privacy & Security) |
 | Legal | Tell employees in writing (the installer notice does this). Check India's DPDP Act 2023 with your legal advisor |

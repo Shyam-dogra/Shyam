@@ -8,7 +8,7 @@ What is recorded, while you are signed in:
 - Which app is in front, the window title, and the website name from the
   browser tab title (for example "Gmail", "YouTube")
 - Screenshots of the screen at random moments while you are active
-  (about one every 10 minutes, if switched on by the company)
+  (about one every 15 minutes, if switched on by the company)
 
 What is NOT recorded:
 - Keystrokes, typed text or passwords

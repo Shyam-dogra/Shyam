@@ -31,7 +31,7 @@ const PEOPLE_HEAD = ['Computer', 'Windows user', 'Detected name', 'Display name 
 const SETTINGS_ROWS = [
   ['Setting', 'Value', 'What it does'],
   ['screenshots', true, 'TRUE = take screenshots while the employee is active'],
-  ['screenshot_minutes', 10, 'One screenshot in every N minutes, at a random moment'],
+  ['screenshot_minutes', 15, 'One screenshot in every N minutes, at a random moment'],
   ['blur', false, 'TRUE = blur screenshots (shows activity, hides details)'],
   ['notify_screenshot', true, 'TRUE = employee sees a small notice when a screenshot is taken'],
   ['titles', true, 'TRUE = record window titles and websites. FALSE = app names only'],
