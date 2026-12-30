@@ -1,0 +1,25 @@
+WorkTime: notice for employees (v1.0)
+
+[PLACEHOLDER: company name] uses WorkTime to record working time on this computer.
+
+What is recorded, while you are signed in:
+- When the computer is on, and when the keyboard or mouse is used
+  (start time, end time, active time, idle time, breaks, activity %)
+- Which app is in front, the window title, and the website name from the
+  browser tab title (for example "Gmail", "YouTube")
+- Screenshots of the screen at random moments while you are active
+  (about one every 10 minutes, if switched on by the company)
+
+What is NOT recorded:
+- Keystrokes, typed text or passwords
+- Microphone or camera
+- Anything while the computer is off, locked for a long time, or signed out
+
+Where the data goes: a Google Sheet and Google Drive folder of the company,
+seen only by [PLACEHOLDER: who can see it, e.g. HR / management].
+Screenshots are deleted after [PLACEHOLDER: days, e.g. 30] days.
+
+You can see your own recorded time any time: click the WorkTime clock icon
+near the clock on the taskbar.
+
+Questions: [PLACEHOLDER: admin name and contact]

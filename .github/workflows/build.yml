@@ -1,0 +1,91 @@
+# WorkTime v1.0: builds the one-click Windows installer, plus macOS and Linux apps.
+# One-time setup: GitHub repo > Settings > Secrets and variables > Actions > New repository secret:
+#   WORKTIME_URL = https://script.google.com/macros/s/XXXX/exec
+#   WORKTIME_KEY = <same text as SECRET in Code.gs>
+# Run: Actions > "Build WorkTime app" > Run workflow. Download from the run's Artifacts.
+# Keep the repo PRIVATE: the built apps contain the Sheet key.
+name: Build WorkTime app
+on:
+  workflow_dispatch:
+  push:
+    tags: ["v*"]
+env:
+  WORKTIME_URL: ${{ secrets.WORKTIME_URL }}
+  WORKTIME_KEY: ${{ secrets.WORKTIME_KEY }}
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Stop if the repository is public (installers contain the Sheet key)
+        if: ${{ !github.event.repository.private }}
+        run: |
+          echo "::error::This repository is PUBLIC. Anyone could download the installer and its key. Make it private: Settings > General > Danger Zone > Change visibility."
+          exit 1
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: "22" }
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: pip install -r agent/requirements.txt && node tests/test_sheet.js
+
+  windows:
+    needs: test
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - name: Build WorkTime.exe
+        working-directory: agent
+        run: |
+          pip install -r requirements.txt pyinstaller
+          python build_agent.py
+      - name: Build WorkTimeSetup.exe
+        shell: pwsh
+        run: |
+          $iscc = "${env:ProgramFiles(x86)}\Inno Setup 6\ISCC.exe"
+          if (!(Test-Path $iscc)) { choco install innosetup -y --no-progress }
+          & $iscc installer\worktime.iss
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+      - uses: actions/upload-artifact@v4
+        with:
+          name: WorkTimeSetup-Windows
+          path: agent/dist/WorkTimeSetup.exe
+          retention-days: 30
+
+  macos:
+    needs: test
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - name: Build WorkTime.app
+        working-directory: agent
+        run: |
+          pip install -r requirements.txt pyinstaller
+          python build_agent.py
+          ditto -c -k --keepParent dist/WorkTime.app dist/WorkTime-macOS.zip
+      - uses: actions/upload-artifact@v4
+        with:
+          name: WorkTime-macOS
+          path: agent/dist/WorkTime-macOS.zip
+          retention-days: 30
+
+  linux:
+    needs: test
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - name: Build WorkTime
+        working-directory: agent
+        run: |
+          pip install -r requirements.txt pyinstaller
+          python build_agent.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: WorkTime-Linux
+          path: agent/dist/WorkTime
+          retention-days: 30

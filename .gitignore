@@ -1,0 +1,8 @@
+agent/worktime_preset.py
+agent/build-config.json
+agent/build/
+agent/dist/
+*.spec
+__pycache__/
+*.zip
+node_modules/
